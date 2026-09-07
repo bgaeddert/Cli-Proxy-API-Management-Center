@@ -183,6 +183,7 @@ function buildInitialForm(
             alias: m.alias ?? '',
             priority: m.priority,
             image: m.image === true,
+            transcription: m.transcription === true,
             thinkingJson: formatJsonObject(m.thinking),
             ...readModelOptions(m),
           }))
@@ -530,6 +531,7 @@ function ProviderFields({
         : 'ready';
   const actualApiKeyEntries = form.apiKeyEntries ?? [];
   const supportsModelImage = brand === 'openaiCompatibility';
+  const supportsModelTranscription = brand === 'openaiCompatibility';
   const singleConnectivity =
     brand === 'codex' || brand === 'meta' || brand === 'xai'
       ? { status: connectivity.codexStatus, run: connectivity.runCodex }
@@ -903,6 +905,7 @@ function ProviderFields({
                     providerBrand={brand}
                     models={modelsList}
                     supportsImage={supportsModelImage}
+                    supportsTranscription={supportsModelTranscription}
                     supportsThinking
                     mutating={mutating}
                     removeDisabled={false}
